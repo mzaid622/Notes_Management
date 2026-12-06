@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Update Note{% endblock %}
+{% block css_files %}
+  <link rel="stylesheet" href="{% static 'css/create_form.css' %}">
+{% endblock %}
+{% block content %}
+  <div class="form-page">
+    <div class="form-card">
+      <h1 class="form-title">Update Note</h1>
+      <p class="form-subtitle">Edit your note and save the changes</p>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if task_form.non_field_errors %}
+          <div class="form-errors">{{ task_form.non_field_errors }}</div>
+        {% endif %}
+        {# Normal fields #}
+        {% for field in task_form %}
+          {% if field.field.widget.input_type != "checkbox" %}
+            <div class="form-group">
+              {{ field.label_tag }}
+              {{ field }}
+              {% if field.help_text %}
+                <small class="help-text">{{ field.help_text }}</small>
+              {% endif %}
+              {% if field.errors %}
+                <div class="field-error">{{ field.errors|join:", " }}</div>
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+        {# Checkboxes in one row #}
+        <div class="checkbox-row">
+          {% for field in task_form %}
+            {% if field.field.widget.input_type == "checkbox" %}
+              <div class="checkbox-item">
+                {{ field }}
+                {{ field.label_tag }}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Update Note</button>
+          <a href="{% url 'notes' %}" class="btn btn-outline">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

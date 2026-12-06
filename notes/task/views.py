@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import get_object_or_404, render, redirect
 from .models import NoteModel
 from .forms import NoteModelForm
 
@@ -23,4 +23,16 @@ def create_note(request):
             return redirect("notes")
     else:
         task_form = NoteModelForm()
-        return render(request, "task/note_create.html", {"task_form": task_form})
+    return render(request, "task/note_create.html", {"task_form": task_form})
+
+
+def update_note(request, note_id):
+    note = get_object_or_404(NoteModel, id=note_id, user=request.user)
+    if request.method == "POST":
+        task_form = NoteModelForm(request.POST, instance=note)
+        if task_form.is_valid():
+            task_form.save()
+            return redirect("notes")
+    else:
+        task_form = NoteModelForm(instance=note)
+    return render(request, "task/update_list.html", {"task_form": task_form})

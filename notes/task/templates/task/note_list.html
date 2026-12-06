@@ -6,7 +6,7 @@
 {% endblock %}
 {% block content %}
   <div class="container">
-    <h1 class="page-title">{{ user.username }}'s Notes</h1>
+    <h1 class="page-title"><a href="{% url 'home' %}">{{ user.username }}'s Notes</a></h1>
     <p class="page-subtitle">All your notes in one place</p>
     {% if notes %}
       <div class="notes-grid">
@@ -17,6 +17,15 @@
             <div class="note-footer">
               <span class="category-badge">{{ note.category.name }}</span>
               <span class="note-date">{{ note.created_at|date:"d M Y" }}</span>
+            </div>
+            <div class="note-actions">
+              <a href="{% url 'update_note' note.pk %}" class="action-btn edit-btn">Edit</a>
+              {% comment %} <form method="post"
+                    action="{% url 'note_delete' note.pk %}"
+                    onsubmit="return confirm('Delete this note?');">
+                {% csrf_token %}
+                <button type="submit" class="action-btn delete-btn">Delete</button>
+              </form> {% endcomment %}
             </div>
           </article>
         {% endfor %}
