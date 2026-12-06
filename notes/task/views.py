@@ -36,3 +36,12 @@ def update_note(request, note_id):
     else:
         task_form = NoteModelForm(instance=note)
     return render(request, "task/update_list.html", {"task_form": task_form})
+
+
+def delete_note(request, note_id):
+    note = get_object_or_404(NoteModel, id=note_id, user=request.user)
+    if request.method == "POST":
+        note.delete()
+        return redirect("notes")
+
+    return render(request, "task/note_confirm_delete.html", {"note": note})

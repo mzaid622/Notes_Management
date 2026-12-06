@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Delete Note{% endblock %}
+{% block css_files %}
+  <link rel="stylesheet" href="{% static 'css/delete.css' %}">
+{% endblock %}
+{% block content %}
+  <div class="delete-page">
+    <div class="delete-card">
+      <div class="delete-icon">🗑️</div>
+      <h1 class="delete-title">Delete this note?</h1>
+      <p class="delete-text">This action cannot be undone. The note below will be removed permanently.</p>
+      <div class="note-preview">
+        <h2>{{ note.title }}</h2>
+        <p>{{ note.content|truncatewords:25 }}</p>
+        <div class="preview-meta">
+          <span class="category-badge">{{ note.category.name }}</span>
+          <span>{{ note.created_at|date:"d M Y" }}</span>
+        </div>
+      </div>
+      <form method="post" class="delete-actions">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url 'notes' %}" class="btn btn-outline">Cancel</a>
+      </form>
+    </div>
+  </div>
+{% endblock %}
