@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -5,8 +6,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}My Notes{% endblock %}</title>
     {% block css_files %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'navbar.css' %}">
   </head>
   <body>
+    <nav class="navbar">
+      <a href="{% url 'home' %}" class="logo">📝 Notes Manager</a>
+      <div class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'notes' %}">My Notes</a>
+          <a href="{% url 'create_note' %}">Add Note</a>
+          <form method="post" action="{% url 'logout' %}" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">Logout</button>
+          </form>
+        {% else %}
+          <a href="{% url 'login' %}">Login</a>
+          <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+      </div>
+    </nav>
     {% block content %}{% endblock %}
   </body>
 </html>
